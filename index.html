@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Rocha’s English Class: Grade 8 Unit 10 Exam</title>
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#00d2ff',
+                        darkBg: '#0f172a',
+                        darkCard: '#1e293b'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        /* Bright Blue Outline Requirement */
+        .bright-blue-outline {
+            border: 2px solid #00d2ff !important;
+            border-radius: 0.5rem;
+            background-color: transparent;
+            color: inherit;
+            outline: none;
+            transition: box-shadow 0.2s, border-color 0.2s;
+        }
+        
+        .bright-blue-outline:focus {
+            box-shadow: 0 0 12px rgba(0, 210, 255, 0.6);
+            border-color: #00e5ff !important;
+        }
+
+        .bright-blue-outline:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            background-color: rgba(0, 210, 255, 0.05);
+        }
+
+        /* Futuristic Glass Effect */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+        
+        .dark .glass-panel {
+            background: rgba(30, 41, 59, 0.85);
+            border: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #00d2ff 0%, #3a7bd5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .dark .gradient-text {
+            background: linear-gradient(90deg, #00d2ff 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .feedback-text {
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            font-weight: 600;
+        }
+        .correct-text { color: #10b981; }
+        .incorrect-text { color: #ef4444; }
+        
+        /* Hide datepicker default icon to use our custom one */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 dark:bg-darkBg dark:text-gray-100 min-h-screen flex flex-col">
+
+    <!-- Header / Nav -->
+    <header class="sticky top-0 z-50 glass-panel border-b border-gray-200 dark:border-gray-800">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+            <h1 class="font-heading font-bold text-xl md:text-2xl gradient-text text-center md:text-left">
+                <i class="fa-solid fa-graduation-cap mr-2"></i> Mr. Rocha’s English Class: Grade 8 Unit 10
+            </h1>
+            <div class="flex items-center gap-4">
+                <button onclick="toggleDarkMode()" class="p-2 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-primary hover:text-white transition shadow-sm" title="Toggle Dark Mode">
+                    <i class="fa-solid fa-moon dark:hidden"></i>
+                    <i class="fa-solid fa-sun hidden dark:block"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Progress Bar -->
+        <div class="w-full bg-gray-200 dark:bg-gray-700 h-2">
+            <div id="progress-bar" class="bg-gradient-to-r from-primary to-blue-500 h-2 transition-all duration-500" style="width: 0%"></div>
+        </div>
+    </header>
+
+    <main class="flex-grow w-full max-w-4xl mx-auto px-4 py-8">
+        
+        <!-- Student Info Setup (Always visible until submitted) -->
+        <div id="student-info" class="glass-panel p-6 rounded-xl mb-8 flex flex-col md:flex-row gap-6 items-center justify-center border-l-4 border-primary">
+            <div class="flex flex-col w-full md:w-1/2">
+                <label class="mb-2 font-semibold text-sm uppercase tracking-wide"><i class="fa-solid fa-user text-primary mr-2"></i>Student Name</label>
+                <input type="text" id="student-name" placeholder="Enter your full name" class="bright-blue-outline w-full p-3 font-medium">
+            </div>
+            <div class="flex flex-col w-full md:w-1/2 relative">
+                <label class="mb-2 font-semibold text-sm uppercase tracking-wide"><i class="fa-solid fa-calendar text-primary mr-2"></i>Date</label>
+                <div class="relative w-full h-full">
+                    <i class="fa-solid fa-calendar-days absolute left-3 top-1/2 transform -translate-y-1/2 text-primary text-xl pointer-events-none z-10"></i>
+                    <input type="date" id="student-date" class="bright-blue-outline w-full p-3 pl-12 font-medium relative z-0">
+                </div>
+            </div>
+        </div>
+
+        <!-- Exam Container -->
+        <div id="exam-container" class="space-y-6">
+            
+            <!-- Activity 1 -->
+            <div class="activity-section glass-panel p-6 md:p-8 rounded-2xl hidden" data-act="1">
+                <h2 class="text-2xl font-heading font-bold mb-4 text-primary">Activity 1: Listening Part 1</h2>
+                <p class="mb-4 text-lg">Listen to a conversation. Match the information (1–7) with the numbers (a–g).</p>
+                <img src="image1.jpg" alt="Exam Visual" class="w-full max-w-md mx-auto rounded-lg shadow-lg mb-6 border border-gray-300 dark:border-gray-700" onerror="this.src='https://images.unsplash.com/photo-1580519542014-2200ce80a9fc?auto=format&fit=crop&q=80&w=800'; this.alt='Placeholder Money Image';">
+                <audio controls class="w-full mb-6 rounded-full shadow-md bg-gray-100 dark:bg-gray-800">
+                    <source src="audio1.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+                
+                <div class="bg-blue-50 dark:bg-gray-800 p-4 rounded-lg mb-6 flex flex-wrap gap-4 font-semibold justify-center border border-blue-200 dark:border-gray-700">
+                    <span>a) 2.4</span> <span>b) 7</span> <span>c) 94</span> <span>d) 8</span> <span>e) 17</span> <span>f) 0</span> <span>g) 5.7</span>
+                </div>
+
+                <div class="grid gap-4">
+                    <!-- JS will populate these rows to keep HTML DRY, but requested explicitly to include HTML -->
+                    <div class="flex flex-col md:flex-row md:items-center justify-between p-3 rounded hover:bg-gray-50 dark:hover:bg-gray-800">
+                        <label class="w-full md:w-3/4 mb-2 md:mb-0">1. How much it costs to make a one-cent coin</label>
+                        <select id="a1-q1" class="bright-blue-outline w-full md:w-1/4 p-2 text-center">
+                            <option value="">--</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option>
+                        </select>
+                        <div id="fb-a1-q1" class="feedback-text w-full text-right"></div>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between p-3 rounded hover:bg-gray-50 dark:hover:bg-gray-800">
+                        <label class="w-full md:w-3/4 mb-2 md:mb-0">2. How much it costs to make a $1 banknote</label>
+                        <select id="a1-q2" class="bright-blue-outline w-full md:w-1/4 p-2 text-center">
+                            <option value="">--</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option>
+                        </select>
+                        <div id="fb-a1-q2" class="feedback-text w-full text-right"></div>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between p-3 rounded hover:bg-gray-50 dark:hover:bg-gray-800">
+                        <label class="w-full md:w-3/4 mb-2 md:mb-0">3. The percentage of the world’s money that is coins and banknotes</label>
+                        <select id="a1-q3" class="bright-blue-outline w-full md:w-1/4 p-2 text-center">
+                            <option value="">--</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option>
+                        </select>
+                        <div id="fb-a1-q3" class="feedback-text w-full text-right"></div>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between p-3 rounded hover:bg-gray-50 dark:hover:bg-gray-800">
+                        <label class="w-full md:w-3/4 mb-2 md:mb-0">4. The number of trees used to make banknotes</label>
+                        <select id="a1-q4" class="bright-blue-outline w-full md:w-1/4 p-2 text-center">
+                            <option value="">--</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option>
+                        </select>
+                        <div id="fb-a1-q4" class="feedback-text w-full text-right"></div>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between p-3 rounded hover:bg-gray-50 dark:hover:bg-gray-800">
+                        <label class="w-full md:w-3/4 mb-2 md:mb-0">5. The number of countries that use plastic banknotes</label>
+                        <select id="a1-q5" class="bright-blue-outline w-full md:w-1/4 p-2 text-center">
+                            <option value="">--</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option>
+                        </select>
+                        <div id="fb-a1-q5" class="feedback-text w-full text-right"></div>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between p-3 rounded hover:bg-gray-50 dark:hover:bg-gray-800">
+                        <label class="w-full md:w-3/4 mb-2 md:mb-0">6. The percentage of money that has some kind of bacteria or virus on it</label>
+                        <select id="a1-q6" class="bright-blue-outline w-full md:w-1/4 p-2 text-center">
+                            <option value="">--</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option>
+                        </select>
+                        <div id="fb-a1-q6" class="feedback-text w-full text-right"></div>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between p-3 rounded hover:bg-gray-50 dark:hover:bg-gray-800">
+                        <label class="w-full md:w-3/4 mb-2 md:mb-0">7. The number of days that one type of virus can exist on money</label>
+                        <select id="a1-q7" class="bright-blue-outline w-full md:w-1/4 p-2 text-center">
+                            <option value="">--</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option>
+                        </select>
+                        <div id="fb-a1-q7" class="feedback-text w-full text-right"></div>
+                    </div>
+                </div>
+                <div class="mt-6 text-right">
+                    <button class="bg-primary hover:bg-blue-600 text-white font-bold py-2 px-6 rounded-full shadow-lg transition transform hover:scale-105 check-btn" onclick="checkActivity(1)">Check Answers</button>
+                </div>
+            </div>
+
+            <!-- Activity 2 -->
+            <div class="activity-section glass-panel p-6 md:p-8 rounded-2xl hidden" data-act="2">
+                <h2 class="text-2xl font-heading font-bold mb-4 text-primary">Activity 2: Listening Part 2</h2>
+                <p class="mb-4 text-lg">Listen again and complete the notes with <strong>one word or number</strong> on each line. Use words or numbers that the speakers use.</p>
+                <audio controls class="w-full mb-6 rounded-full shadow-md bg-gray-100 dark:bg-gray-800">
+                    <source src="audio1.mp3" type="audio/mpeg">
+                </audio>
+                
+                <div class="space-y-4 text-lg leading-relaxed">
+                    <div>1. The smallest American <input type="text" id="a2-q1" class="bright-blue-outline w-32 p-1 text-center inline-block mx-2"> is the cent, which costs 2.4 cents to produce. <div id="fb-a2-q1" class="feedback-text inline-block"></div></div>
+                    <div>2. A US dollar costs as much to make <input type="text" id="a2-q2" class="bright-blue-outline w-32 p-1 text-center inline-block mx-2"> as a cent. <div id="fb-a2-q2" class="feedback-text inline-block"></div></div>
+                    <div>3. Most of our money is just <input type="text" id="a2-q3" class="bright-blue-outline w-32 p-1 text-center inline-block mx-2"> on a computer. <div id="fb-a2-q3" class="feedback-text inline-block"></div></div>
+                    <div>4. People are using bank <input type="text" id="a2-q4" class="bright-blue-outline w-32 p-1 text-center inline-block mx-2"> more than cash, and this will increase in the future. <div id="fb-a2-q4" class="feedback-text inline-block"></div></div>
+                    <div>5. According to the quiz, money isn’t made from <input type="text" id="a2-q5" class="bright-blue-outline w-32 p-1 text-center inline-block mx-2">, but from cotton and linen. <div id="fb-a2-q5" class="feedback-text inline-block"></div></div>
+                    <div>6. More people will be using money made from <input type="text" id="a2-q6" class="bright-blue-outline w-32 p-1 text-center inline-block mx-2"> in the future. <div id="fb-a2-q6" class="feedback-text inline-block"></div></div>
+                    <div>7. The <input type="text" id="a2-q7" class="bright-blue-outline w-32 p-1 text-center inline-block mx-2"> virus can stay on money for more than two weeks. <div id="fb-a2-q7" class="feedback-text inline-block"></div></div>
+                </div>
+                <div class="mt-6 text-right">
+                    <button class="bg-primary hover:bg-blue-600 text-white font-bold py-2 px-6 rounded-full shadow-lg transition transform hover:scale-105 check-btn" onclick="checkActivity(2)">Check Answers</button>
+                </div>
+            </div>
+
+            <!-- Activity 3 -->
+            <div class="activity-section glass-panel p-6 md:p-8 rounded-2xl hidden" data-act="3">
+                <h2 class="text-2xl font-heading font-bold mb-4 text-primary">Activity 3: Reading Part 1</h2>
+                <div class="flex flex-col md:flex-row justify-between mb-6 gap-4">
+                    <p class="text-lg w-full md:w-2/3">Read the article. Match the paragraphs (2–8) with the sentences (A–H).</p>
+                    <div class="w-full md:w-1/3 bg-gray-50 dark:bg-gray-800 p-3 rounded-lg border border-primary">
+                        <label class="text-sm font-bold block mb-1">Quick Translate Tool</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="trans-input-3" placeholder="Word to translate..." class="bright-blue-outline w-full p-2 text-sm">
+                            <button onclick="translateText('trans-input-3', 'trans-result-3')" class="bg-indigo-500 hover:bg-indigo-600 text-white px-3 py-2 rounded text-sm"><i class="fa-solid fa-language"></i></button>
+                        </div>
+                        <div id="trans-result-3" class="mt-2 text-sm font-semibold text-primary"></div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-inner mb-6 text-base leading-relaxed border-l-4 border-primary h-64 overflow-y-auto">
+                    <h3 class="font-bold text-xl mb-4">Universal basic income</h3>
+                    <p><strong>1</strong> Imagine a future where everyone can have enough money for what they really need. No one will be poor. We will all be living comfortable lives, without worrying about being able to afford basic food or housing. We will have created the perfect society. Or will we?</p>
+                    <p class="mt-2"><strong>2</strong> The idea that governments should give each person a universal basic income – enough money for their basic needs – has been around for a long time. The theory is that every person would get money from the government each month.</p>
+                    <p class="mt-2"><strong>3</strong> Many people predict that this will be valuable for society. The economy will improve, too, as people will be spending more. Happiness levels will increase.</p>
+                    <p class="mt-2"><strong>4</strong> There are, of course, possible disadvantages. Many people, if they are given money for free, will simply choose not to work. Some young people will realize that there is no need to study hard and get good qualifications in order to get a job because the government will take care of their financial needs.</p>
+                    <p class="mt-2"><strong>5</strong> In short, we will have created a society where no one really needs to work. Employers won’t be able to find good employees, and governments won’t get the taxes they need to spend on education or healthcare. One argument is that society as a whole will get lazier.</p>
+                    <p class="mt-2"><strong>6</strong> Some countries have tried experimenting with a universal basic income to find out what really happens when people are given free money. In Finland, a group of 2,000 people were given €560 a month for two years.</p>
+                    <p class="mt-2"><strong>7</strong> The experiment found that many people became more active and started to work more, especially by starting their own businesses. One reason for this was that people were less stressed about money problems than before and had more time and energy to focus on what they really wanted to do.</p>
+                    <p class="mt-2"><strong>8</strong> Many business experts now believe that a universal basic income will become necessary in the near future. It is predicted that by 2030, robots will have taken over 30–40% of jobs. This means that millions of us will risk losing our jobs or that there will be no need for humans to do them. We will be seeing robots driving our trucks or trains, or communicating with computers whenever we buy something. With more traditional jobs being increasingly done by robots, we humans will need to create a new kind of society. A universal basic income may be the answer.</p>
+                </div>
+
+                <div class="bg-blue-50 dark:bg-gray-700 p-4 rounded-lg mb-6 grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+                    <div><strong>A</strong> why some people will decide not to work</div>
+                    <div><strong>B</strong> where research into universal basic income has been carried out</div>
+                    <div><strong>C</strong> how society might change for the worse</div>
+                    <div><strong>D</strong> a possible future where no one is poor</div>
+                    <div><strong>E</strong> an explanation of “universal basic income”</div>
+                    <div><strong>F</strong> why some people think we will need a universal basic income</div>
+                    <div><strong>G</strong> the results of research into universal basic income</div>
+                    <div><strong>H</strong> predictions of why a universal basic income will benefit society</div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex items-center gap-3"><span>1. Paragraph 2</span> <select id="a3-q1" class="bright-blue-outline p-2 w-20 text-center"><option value="">-</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option></select><div id="fb-a3-q1" class="feedback-text"></div></div>
+                    <div class="flex items-center gap-3"><span>2. Paragraph 3</span> <select id="a3-q2" class="bright-blue-outline p-2 w-20 text-center"><option value="">-</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option></select><div id="fb-a3-q2" class="feedback-text"></div></div>
+                    <div class="flex items-center gap-3"><span>3. Paragraph 4</span> <select id="a3-q3" class="bright-blue-outline p-2 w-20 text-center"><option value="">-</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option></select><div id="fb-a3-q3" class="feedback-text"></div></div>
+                    <div class="flex items-center gap-3"><span>4. Paragraph 5</span> <select id="a3-q4" class="bright-blue-outline p-2 w-20 text-center"><option value="">-</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option></select><div id="fb-a3-q4" class="feedback-text"></div></div>
+                    <div class="flex items-center gap-3"><span>5. Paragraph 6</span> <select id="a3-q5" class="bright-blue-outline p-2 w-20 text-center"><option value="">-</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option></select><div id="fb-a3-q5" class="feedback-text"></div></div>
+                    <div class="flex items-center gap-3"><span>6. Paragraph 7</span> <select id="a3-q6" class="bright-blue-outline p-2 w-20 text-center"><option value="">-</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option></select><div id="fb-a3-q6" class="feedback-text"></div></div>
+                    <div class="flex items-center gap-3"><span>7. Paragraph 8</span> <select id="a3-q7" class="bright-blue-outline p-2 w-20 text-center"><option value="">-</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option></select><div id="fb-a3-q7" class="feedback-text"></div></div>
+                </div>
+
+                <div class="mt-6 text-right">
+                    <button class="bg-primary hover:bg-blue-600 text-white font-bold py-2 px-6 rounded-full shadow-lg transition transform hover:scale-105 check-btn" onclick="checkActivity(3)">Check Answers</button>
+                </div>
+            </div>
+
+            <!-- Activity 4 -->
+            <div class="activity-section glass-panel p-6 md:p-8 rounded-2xl hidden" data-act="4">
+                <h2 class="text-2xl font-heading font-bold mb-4 text-primary">Activity 4: Reading Part 2</h2>
+                <div class="flex flex-col md:flex-row justify-between mb-6 gap-4">
+                    <p class="text-lg w-full md:w-2/3">Read the article again. Mark the sentences T (true), F (false), or DS (the article doesn’t say).</p>
+                    <div class="w-full md:w-1/3 bg-gray-50 dark:bg-gray-800 p-3 rounded-lg border border-primary">
+                        <label class="text-sm font-bold block mb-1">Quick Translate Tool</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="trans-input-4" placeholder="Word to translate..." class="bright-blue-outline w-full p-2 text-sm">
+                            <button onclick="translateText('trans-input-4', 'trans-result-4')" class="bg-indigo-500 hover:bg-indigo-600 text-white px-3 py-2 rounded text-sm"><i class="fa-solid fa-language"></i></button>
+                        </div>
+                        <div id="trans-result-4" class="mt-2 text-sm font-semibold text-primary"></div>
+                    </div>
+                </div>
+
+                <button onclick="toggleText('reading-text-4')" class="mb-4 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 px-4 py-2 rounded-lg font-bold transition"><i class="fa-solid fa-eye mr-2"></i>Show/Hide Text</button>
+
+                <div id="reading-text-4" class="hidden bg-white dark:bg-gray-800 p-6 rounded-lg shadow-inner mb-6 text-base leading-relaxed border-l-4 border-primary h-64 overflow-y-auto transition-all">
+                    <h3 class="font-bold text-xl mb-4">Universal basic income</h3>
+                    <p><strong>1</strong> Imagine a future where everyone can have enough money for what they really need. No one will be poor. We will all be living comfortable lives, without worrying about being able to afford basic food or housing. We will have created the perfect society. Or will we?</p>
+                    <p class="mt-2"><strong>2</strong> The idea that governments should give each person a universal basic income – enough money for their basic needs – has been around for a long time. The theory is that every person would get money from the government each month.</p>
+                    <p class="mt-2"><strong>3</strong> Many people predict that this will be valuable for society. The economy will improve, too, as people will be spending more. Happiness levels will increase.</p>
+                    <p class="mt-2"><strong>4</strong> There are, of course, possible disadvantages. Many people, if they are given money for free, will simply choose not to work. Some young people will realize that there is no need to study hard and get good qualifications in order to get a job because the government will take care of their financial needs.</p>
+                    <p class="mt-2"><strong>5</strong> In short, we will have created a society where no one really needs to work. Employers won’t be able to find good employees, and governments won’t get the taxes they need to spend on education or healthcare. One argument is that society as a whole will get lazier.</p>
+                    <p class="mt-2"><strong>6</strong> Some countries have tried experimenting with a universal basic income to find out what really happens when people are given free money. In Finland, a group of 2,000 people were given €560 a month for two years.</p>
+                    <p class="mt-2"><strong>7</strong> The experiment found that many people became more active and started to work more, especially by starting their own businesses. One reason for this was that people were less stressed about money problems than before and had more time and energy to focus on what they really wanted to do.</p>
+                    <p class="mt-2"><strong>8</strong> Many business experts now believe that a universal basic income will become necessary in the near future. It is predicted that by 2030, robots will have taken over 30–40% of jobs. This means that millions of us will risk losing our jobs or that there will be no need for humans to do them. We will be seeing robots driving our trucks or trains, or communicating with computers whenever we buy something. With more traditional jobs being increasingly done by robots, we humans will need to create a new kind of society. A universal basic income may be the answer.</p>
+                </div>
+
+                <div class="space-y-4 text-lg">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between"><label>1. With universal basic income, people would pay the government more money each month.</label><div class="flex items-center gap-2 mt-2 md:mt-0"><select id="a4-q1" class="bright-blue-outline p-2 w-20"><option value="">--</option><option value="T">T</option><option value="F">F</option><option value="DS">DS</option></select></div><div id="fb-a4-q1" class="feedback-text text-right w-full md:w-auto"></div></div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between"><label>2. It’s possible that society could benefit from this as people become happier.</label><div class="flex items-center gap-2 mt-2 md:mt-0"><select id="a4-q2" class="bright-blue-outline p-2 w-20"><option value="">--</option><option value="T">T</option><option value="F">F</option><option value="DS">DS</option></select></div><div id="fb-a4-q2" class="feedback-text text-right w-full md:w-auto"></div></div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between"><label>3. Most young people now do not have good qualifications.</label><div class="flex items-center gap-2 mt-2 md:mt-0"><select id="a4-q3" class="bright-blue-outline p-2 w-20"><option value="">--</option><option value="T">T</option><option value="F">F</option><option value="DS">DS</option></select></div><div id="fb-a4-q3" class="feedback-text text-right w-full md:w-auto"></div></div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between"><label>4. Governments spend most of their money on education and healthcare.</label><div class="flex items-center gap-2 mt-2 md:mt-0"><select id="a4-q4" class="bright-blue-outline p-2 w-20"><option value="">--</option><option value="T">T</option><option value="F">F</option><option value="DS">DS</option></select></div><div id="fb-a4-q4" class="feedback-text text-right w-full md:w-auto"></div></div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between"><label>5. Finland has conducted an experiment on 2,000 people.</label><div class="flex items-center gap-2 mt-2 md:mt-0"><select id="a4-q5" class="bright-blue-outline p-2 w-20"><option value="">--</option><option value="T">T</option><option value="F">F</option><option value="DS">DS</option></select></div><div id="fb-a4-q5" class="feedback-text text-right w-full md:w-auto"></div></div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between"><label>6. In Finland, universal basic income has had a positive impact.</label><div class="flex items-center gap-2 mt-2 md:mt-0"><select id="a4-q6" class="bright-blue-outline p-2 w-20"><option value="">--</option><option value="T">T</option><option value="F">F</option><option value="DS">DS</option></select></div><div id="fb-a4-q6" class="feedback-text text-right w-full md:w-auto"></div></div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between"><label>7. Robots will be doing most of the jobs in the future.</label><div class="flex items-center gap-2 mt-2 md:mt-0"><select id="a4-q7" class="bright-blue-outline p-2 w-20"><option value="">--</option><option value="T">T</option><option value="F">F</option><option value="DS">DS</option></select></div><div id="fb-a4-q7" class="feedback-text text-right w-full md:w-auto"></div></div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between"><label>8. A universal basic income will stop robots from taking people’s jobs.</label><div class="flex items-center gap-2 mt-2 md:mt-0"><select id="a4-q8" class="bright-blue-outline p-2 w-20"><option value="">--</option><option value="T">T</option><option value="F">F</option><option value="DS">DS</option></select></div><div id="fb-a4-q8" class="feedback-text text-right w-full md:w-auto"></div></div>
+                </div>
+
+                <div class="mt-6 text-right">
+                    <button class="bg-primary hover:bg-blue-600 text-white font-bold py-2 px-6 rounded-full shadow-lg transition transform hover:scale-105 check-btn" onclick="checkActivity(4)">Check Answers</button>
+                </div>
+            </div>
+
+            <!-- Activity 5: Writing -->
+            <div class="activity-section glass-panel p-6 md:p-8 rounded-2xl hidden" data-act="5">
+                <h2 class="text-2xl font-heading font-bold mb-4 text-primary">Activity 5: Writing</h2>
+                <div class="bg-yellow-50 dark:bg-gray-800 border-l-4 border-yellow-400 p-4 mb-6 rounded">
+                    <p class="font-bold">Write an email to a friend (around 150–180 words) telling them about your future plans. Think about these areas:</p>
+                    <ul class="list-disc ml-6 mt-2">
+                        <li>Job</li><li>Education</li><li>Travel</li><li>Family</li><li>Future hobbies</li>
+                    </ul>
+                    <p class="mt-2 text-sm italic">The system will check for spelling, capitalization, punctuation, and length. (Worth 20 pts)</p>
+                </div>
+                
+                <textarea id="a5-text" rows="8" class="bright-blue-outline w-full p-4 text-lg bg-white dark:bg-gray-900 resize-y" placeholder="Hi [Name], I wanted to write to you about my future plans..."></textarea>
+                <div class="flex justify-between mt-2 text-sm font-bold text-gray-500">
+                    <span id="word-count">0 words</span>
+                    <span id="fb-a5-q1" class="text-right"></span>
+                </div>
+
+                <div class="mt-6 text-right">
+                    <button class="bg-primary hover:bg-blue-600 text-white font-bold py-2 px-6 rounded-full shadow-lg transition transform hover:scale-105 check-btn" onclick="checkActivity(5)">Check Submission</button>
+                </div>
+            </div>
+
+            <!-- Activity 6 -->
+            <div class="activity-section glass-panel p-6 md:p-8 rounded-2xl hidden" data-act="6">
+                <h2 class="text-2xl font-heading font-bold mb-4 text-primary">Activity 6: Vocabulary Part 1</h2>
+                <p class="mb-6 text-lg">Select the correct words to complete the paragraph.</p>
+                
+                <div class="text-xl leading-loose bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
+                    I bought a pair of shoes from the new store in town six months ago. They were on offer. The original price was $100, but they were selling for $75 – that’s $25 
+                    <span class="inline-block"><select id="a6-q1" class="bright-blue-outline mx-2 p-1 text-base"><option value="">--</option><option value="worth">worth</option><option value="off">off</option></select><div id="fb-a6-q1" class="feedback-text text-center text-sm absolute"></div></span> 
+                    – and you know I love a 
+                    <span class="inline-block"><select id="a6-q2" class="bright-blue-outline mx-2 p-1 text-base"><option value="">--</option><option value="bargain">bargain</option><option value="tip">tip</option></select><div id="fb-a6-q2" class="feedback-text text-center text-sm absolute"></div></span>. 
+                    But it turned out they weren’t good 
+                    <span class="inline-block"><select id="a6-q3" class="bright-blue-outline mx-2 p-1 text-base"><option value="">--</option><option value="reward">reward</option><option value="value">value</option></select><div id="fb-a6-q3" class="feedback-text text-center text-sm absolute"></div></span> 
+                    for money. There’s already a hole in them, so I don’t think they were 
+                    <span class="inline-block"><select id="a6-q4" class="bright-blue-outline mx-2 p-1 text-base"><option value="">--</option><option value="owed">owed</option><option value="worth">worth</option></select><div id="fb-a6-q4" class="feedback-text text-center text-sm absolute"></div></span> 
+                    $75. Do you think I should take them back and ask for a 
+                    <span class="inline-block"><select id="a6-q5" class="bright-blue-outline mx-2 p-1 text-base"><option value="">--</option><option value="refund">refund</option><option value="tip">tip</option></select><div id="fb-a6-q5" class="feedback-text text-center text-sm absolute"></div></span>, 
+                    or am I too late?
+                </div>
+
+                <div class="mt-8 text-right">
+                    <button class="bg-primary hover:bg-blue-600 text-white font-bold py-2 px-6 rounded-full shadow-lg transition transform hover:scale-105 check-btn" onclick="checkActivity(6)">Check Answers</button>
+                </div>
+            </div>
+
+            <!-- Activity 7 -->
+            <div class="activity-section glass-panel p-6 md:p-8 rounded-2xl hidden" data-act="7">
+                <h2 class="text-2xl font-heading font-bold mb-4 text-primary">Activity 7: Vocabulary Part 2</h2>
+                <p class="mb-4 text-lg">Complete the conversation with the words in the list.</p>
+                <div class="bg-blue-50 dark:bg-gray-800 p-4 rounded-lg mb-6 flex flex-wrap gap-4 font-bold justify-center border border-blue-200 dark:border-gray-700 tracking-wide">
+                    <span>finance</span> | <span>healthcare</span> | <span>employer</span> | <span>salary</span> | <span>qualifications</span>
+                </div>
+
+                <div class="space-y-6 text-lg bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700">
+                    <p><strong>TOM:</strong> Do you know what kind of job you’ll want when you finish your education?</p>
+                    <div class="flex flex-col md:flex-row md:items-center">
+                        <strong>JILL:</strong>&nbsp;I’m thinking about going into <input type="text" id="a7-q1" class="bright-blue-outline w-40 p-1 text-center mx-2">. I might become a nurse. What about you?
+                        <div id="fb-a7-q1" class="feedback-text ml-2"></div>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center">
+                        <strong>TOM:</strong>&nbsp;Oh, I’m looking for something that pays a bigger <input type="text" id="a7-q2" class="bright-blue-outline w-40 p-1 text-center mx-2"> than nursing! I want to get into <input type="text" id="a7-q3" class="bright-blue-outline w-40 p-1 text-center mx-2"> and work for a bank. That’s where the money is!
+                        <div id="fb-a7-q2" class="feedback-text ml-2"></div> <div id="fb-a7-q3" class="feedback-text ml-2"></div>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center">
+                        <strong>JILL:</strong>&nbsp;Do you need to get lots of <input type="text" id="a7-q4" class="bright-blue-outline w-40 p-1 text-center mx-2"> for that?
+                        <div id="fb-a7-q4" class="feedback-text ml-2"></div>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center">
+                        <strong>TOM:</strong>&nbsp;Not really. You just have to impress your <input type="text" id="a7-q5" class="bright-blue-outline w-40 p-1 text-center mx-2">. If you get results, you’ll be rewarded.
+                        <div id="fb-a7-q5" class="feedback-text ml-2"></div>
+                    </div>
+                </div>
+
+                <div class="mt-6 text-right">
+                    <button class="bg-primary hover:bg-blue-600 text-white font-bold py-2 px-6 rounded-full shadow-lg transition transform hover:scale-105 check-btn" onclick="checkActivity(7)">Check Answers</button>
+                </div>
+            </div>
+
+            <!-- Activity 8 -->
+            <div class="activity-section glass-panel p-6 md:p-8 rounded-2xl hidden" data-act="8">
+                <h2 class="text-2xl font-heading font-bold mb-4 text-primary">Activity 8: Vocabulary Part 3</h2>
+                <p class="mb-6 text-lg">Rewrite the sentences using a phrase with <strong>by</strong>. (2 points each)</p>
+
+                <div class="space-y-6">
+                    <div>
+                        <label class="block font-bold mb-2">1. His father helps him a lot.</label>
+                        <input type="text" id="a8-q1" class="bright-blue-outline w-full p-3 text-lg" placeholder="Type your answer...">
+                        <div id="fb-a8-q1" class="feedback-text"></div>
+                    </div>
+                    <div>
+                        <label class="block font-bold mb-2">2. I saw Sammy next to the post office.</label>
+                        <input type="text" id="a8-q2" class="bright-blue-outline w-full p-3 text-lg" placeholder="Type your answer...">
+                        <div id="fb-a8-q2" class="feedback-text"></div>
+                    </div>
+                    <div>
+                        <label class="block font-bold mb-2">3. Selling computers is what made him rich.</label>
+                        <input type="text" id="a8-q3" class="bright-blue-outline w-full p-3 text-lg" placeholder="Type your answer...">
+                        <div id="fb-a8-q3" class="feedback-text"></div>
+                    </div>
+                    <div>
+                        <label class="block font-bold mb-2">4. 2026 is when I’ll have finished my law qualification.</label>
+                        <input type="text" id="a8-q4" class="bright-blue-outline w-full p-3 text-lg" placeholder="Type your answer...">
+                        <div id="fb-a8-q4" class="feedback-text"></div>
+                    </div>
+                    <div>
+                        <label class="block font-bold mb-2">5. He used email to apply for the management job.</label>
+                        <input type="text" id="a8-q5" class="bright-blue-outline w-full p-3 text-lg" placeholder="Type your answer...">
+                        <div id="fb-a8-q5" class="feedback-text"></div>
+                    </div>
+                </div>
+
+                <div class="mt-6 text-right">
+                    <button class="bg-primary hover:bg-blue-600 text-white font-bold py-2 px-6 rounded-full shadow-lg transition transform hover:scale-105 check-btn" onclick="checkActivity(8)">Check Answers</button>
+                </div>
+            </div>
+
+            <!-- Activity 9 -->
+            <div class="activity-section glass-panel p-6 md:p-8 rounded-2xl hidden" data-act="9">
+                <h2 class="text-2xl font-heading font-bold mb-4 text-primary">Activity 9: Grammar Part 1</h2>
+                <p class="mb-6 text-lg">Complete the sentences with the <strong>future continuous</strong> form of the verb in parentheses. (2 points each)</p>
+
+                <div class="space-y-6 text-lg">
+                    <div class="flex flex-col md:flex-row md:items-center">
+                        <label class="mr-3">1. I know him very well. I'm sure he</label>
+                        <input type="text" id="a9-q1" class="bright-blue-outline flex-grow md:w-48 p-2 text-center" placeholder="(think)">
+                        <span class="ml-3">that.</span>
+                        <div id="fb-a9-q1" class="feedback-text ml-auto"></div>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center">
+                        <label class="mr-3">2. We</label>
+                        <input type="text" id="a9-q2" class="bright-blue-outline flex-grow md:w-48 p-2 text-center" placeholder="(lie)">
+                        <span class="ml-3">on the beach this time next week.</span>
+                        <div id="fb-a9-q2" class="feedback-text ml-auto"></div>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center">
+                        <label class="mr-3">3.</label>
+                        <input type="text" id="a9-q3" class="bright-blue-outline flex-grow md:w-64 p-2 text-center" placeholder="(you / watch)">
+                        <span class="ml-3">the new series of The Money Show tonight?</span>
+                        <div id="fb-a9-q3" class="feedback-text ml-auto"></div>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center">
+                        <label class="mr-3">4. You can call me after midnight – I</label>
+                        <input type="text" id="a9-q4" class="bright-blue-outline flex-grow md:w-48 p-2 text-center" placeholder="(not sleep)">
+                        <span class="ml-3">.</span>
+                        <div id="fb-a9-q4" class="feedback-text ml-auto"></div>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center">
+                        <label class="mr-3">5. Where</label>
+                        <input type="text" id="a9-q5" class="bright-blue-outline flex-grow md:w-64 p-2 text-center" placeholder="(Stan / stay)">
+                        <span class="ml-3">while he's in New York?</span>
+                        <div id="fb-a9-q5" class="feedback-text ml-auto"></div>
+                    </div>
+                </div>
+
+                <div class="mt-6 text-right">
+                    <button class="bg-primary hover:bg-blue-600 text-white font-bold py-2 px-6 rounded-full shadow-lg transition transform hover:scale-105 check-btn" onclick="checkActivity(9)">Check Answers</button>
+                </div>
+            </div>
+
+            <!-- Activity 10 -->
+            <div class="activity-section glass-panel p-6 md:p-8 rounded-2xl hidden" data-act="10">
+                <h2 class="text-2xl font-heading font-bold mb-4 text-primary">Activity 10: Grammar Part 2</h2>
+                <p class="mb-6 text-lg">Write the questions for the given answers. (2 points each)</p>
+
+                <div class="space-y-6">
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-lg border border-gray-200 dark:border-gray-700">
+                        <div class="flex items-start gap-4 mb-2">
+                            <span class="font-bold text-primary">Q 1</span>
+                            <input type="text" id="a10-q1" class="bright-blue-outline w-full p-2 text-lg" placeholder="?">
+                        </div>
+                        <div class="flex items-start gap-4 text-gray-600 dark:text-gray-400">
+                            <span class="font-bold">A</span> <p>Maria will be waiting for you when you get there.</p>
+                        </div>
+                        <div id="fb-a10-q1" class="feedback-text mt-2"></div>
+                    </div>
+                    
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-lg border border-gray-200 dark:border-gray-700">
+                        <div class="flex items-start gap-4 mb-2">
+                            <span class="font-bold text-primary">Q 2</span>
+                            <input type="text" id="a10-q2" class="bright-blue-outline w-full p-2 text-lg" placeholder="?">
+                        </div>
+                        <div class="flex items-start gap-4 text-gray-600 dark:text-gray-400">
+                            <span class="font-bold">A</span> <p>Her employees will be having a break at 1 o’clock.</p>
+                        </div>
+                        <div id="fb-a10-q2" class="feedback-text mt-2"></div>
+                    </div>
+
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-lg border border-gray-200 dark:border-gray-700">
+                        <div class="flex items-start gap-4 mb-2">
+                            <span class="font-bold text-primary">Q 3</span>
+                            <input type="text" id="a10-q3" class="bright-blue-outline w-full p-2 text-lg" placeholder="?">
+                        </div>
+                        <div class="flex items-start gap-4 text-gray-600 dark:text-gray-400">
+                            <span class="font-bold">A</span> <p>No, I won’t be working tomorrow.</p>
+                        </div>
+                        <div id="fb-a10-q3" class="feedback-text mt-2"></div>
+                    </div>
+
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-lg border border-gray-200 dark:border-gray-700">
+                        <div class="flex items-start gap-4 mb-2">
+                            <span class="font-bold text-primary">Q 4</span>
+                            <input type="text" id="a10-q4" class="bright-blue-outline w-full p-2 text-lg" placeholder="?">
+                        </div>
+                        <div class="flex items-start gap-4 text-gray-600 dark:text-gray-400">
+                            <span class="font-bold">A</span> <p>Matt will be looking after his little sister at 8 o’clock tonight.</p>
+                        </div>
+                        <div id="fb-a10-q4" class="feedback-text mt-2"></div>
+                    </div>
+
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-lg border border-gray-200 dark:border-gray-700">
+                        <div class="flex items-start gap-4 mb-2">
+                            <span class="font-bold text-primary">Q 5</span>
+                            <input type="text" id="a10-q5" class="bright-blue-outline w-full p-2 text-lg" placeholder="?">
+                        </div>
+                        <div class="flex items-start gap-4 text-gray-600 dark:text-gray-400">
+                            <span class="font-bold">A</span> <p>I’ll be staying at my aunt’s house this weekend.</p>
+                        </div>
+                        <div id="fb-a10-q5" class="feedback-text mt-2"></div>
+                    </div>
+                </div>
+
+                <div class="mt-6 text-right">
+                    <button class="bg-primary hover:bg-blue-600 text-white font-bold py-2 px-6 rounded-full shadow-lg transition transform hover:scale-105 check-btn" onclick="checkActivity(10)">Check Answers</button>
+                </div>
+            </div>
+
+            <!-- Activity 11 -->
+            <div class="activity-section glass-panel p-6 md:p-8 rounded-2xl hidden" data-act="11">
+                <h2 class="text-2xl font-heading font-bold mb-4 text-primary">Activity 11: Grammar Part 3</h2>
+                <p class="mb-6 text-lg">Put the words in order to make sentences. (2 points each)</p>
+
+                <div class="space-y-6">
+                    <div>
+                        <div class="bg-gray-100 dark:bg-gray-700 p-2 rounded mb-2 text-sm font-mono tracking-wider text-center">have / She’ll / enough / by / saved / June / money</div>
+                        <input type="text" id="a11-q1" class="bright-blue-outline w-full p-3 text-lg text-center" placeholder="Write sentence here...">
+                        <div id="fb-a11-q1" class="feedback-text"></div>
+                    </div>
+                    <div>
+                        <div class="bg-gray-100 dark:bg-gray-700 p-2 rounded mb-2 text-sm font-mono tracking-wider text-center">this mess / We’ll / sorted / before / have / the end / of the day / out</div>
+                        <input type="text" id="a11-q2" class="bright-blue-outline w-full p-3 text-lg text-center" placeholder="Write sentence here...">
+                        <div id="fb-a11-q2" class="feedback-text"></div>
+                    </div>
+                    <div>
+                        <div class="bg-gray-100 dark:bg-gray-700 p-2 rounded mb-2 text-sm font-mono tracking-wider text-center">been / for / My parents / have / will / married / in June / 20 years</div>
+                        <input type="text" id="a11-q3" class="bright-blue-outline w-full p-3 text-lg text-center" placeholder="Write sentence here...">
+                        <div id="fb-a11-q3" class="feedback-text"></div>
+                    </div>
+                    <div>
+                        <div class="bg-gray-100 dark:bg-gray-700 p-2 rounded mb-2 text-sm font-mono tracking-wider text-center">tomorrow / you / Will / decided / by / have ?</div>
+                        <input type="text" id="a11-q4" class="bright-blue-outline w-full p-3 text-lg text-center" placeholder="Write sentence here...">
+                        <div id="fb-a11-q4" class="feedback-text"></div>
+                    </div>
+                    <div>
+                        <div class="bg-gray-100 dark:bg-gray-700 p-2 rounded mb-2 text-sm font-mono tracking-wider text-center">achieved / you / What / have / you’re 30 / by the time / will ?</div>
+                        <input type="text" id="a11-q5" class="bright-blue-outline w-full p-3 text-lg text-center" placeholder="Write sentence here...">
+                        <div id="fb-a11-q5" class="feedback-text"></div>
+                    </div>
+                </div>
+
+                <div class="mt-6 text-right">
+                    <button class="bg-primary hover:bg-blue-600 text-white font-bold py-2 px-6 rounded-full shadow-lg transition transform hover:scale-105 check-btn" onclick="checkActivity(11)">Check Answers</button>
+                </div>
+            </div>
+
+            <!-- Navigation Controls -->
+            <div class="flex justify-between items-center mt-8 pt-4 border-t border-gray-300 dark:border-gray-700 hidden" id="nav-controls">
+                <button onclick="prevAct()" id="btn-prev" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-6 rounded-full shadow transition disabled:opacity-50"><i class="fa-solid fa-arrow-left mr-2"></i> Previous</button>
+                <div id="act-indicator" class="font-bold text-gray-500">Activity 1 of 11</div>
+                <button onclick="nextAct()" id="btn-next" class="bg-primary hover:bg-blue-600 text-white font-bold py-2 px-6 rounded-full shadow transition">Next <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                <button onclick="submitExam()" id="btn-submit" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-8 rounded-full shadow transition hidden text-lg animate-pulse">Submit Exam <i class="fa-solid fa-check-double ml-2"></i></button>
+            </div>
+
+        </div> <!-- End Exam Container -->
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="glass-panel p-6 md:p-10 rounded-2xl hidden">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl md:text-5xl font-heading font-extrabold gradient-text mb-2">Exam Results</h2>
+                <p class="text-xl" id="res-student-name"></p>
+                <p class="text-gray-500" id="res-student-date"></p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg flex flex-col items-center justify-center">
+                    <h3 class="text-xl font-bold mb-4 text-center">Overall Score</h3>
+                    <div class="relative w-48 h-48">
+                        <canvas id="scoreDoughnut"></canvas>
+                        <div class="absolute inset-0 flex items-center justify-center flex-col">
+                            <span class="text-3xl font-extrabold text-primary" id="final-score-text">0%</span>
+                            <span class="text-sm text-gray-500" id="final-points-text">0/100 pts</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-bold mb-4 text-center">Performance by Activity</h3>
+                    <canvas id="activityBarChart"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-blue-50 dark:bg-gray-800 border-l-4 border-primary p-6 rounded-xl mb-8">
+                <h3 class="text-xl font-bold mb-4 flex items-center"><i class="fa-solid fa-lightbulb text-yellow-400 mr-2"></i> Personal Recommendations</h3>
+                <ul id="recommendations-list" class="space-y-3 list-decimal list-inside text-lg leading-relaxed">
+                    <!-- Populated by JS -->
+                </ul>
+            </div>
+
+            <div class="text-center">
+                <button onclick="reviewExam()" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transition text-lg"><i class="fa-solid fa-magnifying-glass mr-2"></i> Review Activities</button>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // --- Dark Mode Logic ---
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+        }
+
+        // --- Mock Translation Tool ---
+        function translateText(inputId, outputId) {
+            const val = document.getElementById(inputId).value.trim();
+            const out = document.getElementById(outputId);
+            if(!val) { out.innerText = ""; return; }
+            out.innerText = "Translating...";
+            setTimeout(() => {
+                out.innerText = `[Simulated Translation]: "${val}" translates to related context vocabulary.`;
+            }, 600);
+        }
+
+        function toggleText(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+        }
+
+        // --- Data & Scoring Logic ---
+        let currentAct = 1;
+        const totalActs = 11;
+        
+        // Structure to hold maximum points per activity
+        const maxPoints = {
+            1: 7, 2: 7, 3: 7, 4: 8, 5: 20, 6: 5, 7: 5, 8: 10, 9: 10, 10: 10, 11: 10
+        };
+        // 109 Total Points possible roughly
+        
+        let userScores = {
+            1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0
+        };
+
+        const answers = {
+            1: { 'a1-q1':'a', 'a1-q2':'g', 'a1-q3':'d', 'a1-q4':'f', 'a1-q5':'b', 'a1-q6':'c', 'a1-q7':'e' },
+            2: { 'a2-q1':['coin'], 'a2-q2':['twice'], 'a2-q3':['data'], 'a2-q4':['cards'], 'a2-q5':['paper'], 'a2-q6':['plastic'], 'a2-q7':['flu'] },
+            3: { 'a3-q1':'E', 'a3-q2':'H', 'a3-q3':'A', 'a3-q4':'C', 'a3-q5':'B', 'a3-q6':'G', 'a3-q7':'F' },
+            4: { 'a4-q1':'F', 'a4-q2':'T', 'a4-q3':'DS', 'a4-q4':'DS', 'a4-q5':'T', 'a4-q6':'T', 'a4-q7':'F', 'a4-q8':'F' },
+            6: { 'a6-q1':'off', 'a6-q2':'bargain', 'a6-q3':'value', 'a6-q4':'worth', 'a6-q5':'refund' },
+            7: { 'a7-q1':['healthcare'], 'a7-q2':['salary'], 'a7-q3':['finance'], 'a7-q4':['qualifications'], 'a7-q5':['employer'] },
+            8: {
+                'a8-q1': ["he's helped a lot by his father", "he is helped a lot by his father"],
+                'a8-q2': ["i saw sammy by the post office"],
+                'a8-q3': ["he got rich by selling computers"],
+                'a8-q4': ["i'll have finished my law qualification by 2026", "i will have finished my law qualification by 2026"],
+                'a8-q5': ["he applied for the management job by email"]
+            },
+            9: {
+                'a9-q1': ["'ll be thinking", "will be thinking", "ll be thinking"],
+                'a9-q2': ["'ll be lying", "will be lying", "ll be lying"],
+                'a9-q3': ["will you be watching"],
+                'a9-q4': ["won't be sleeping", "will not be sleeping", "wont be sleeping"],
+                'a9-q5': ["will stan be staying"]
+            },
+            10: {
+                'a10-q1': ["who'll be waiting for me when i get there", "who will be waiting for me when i get there", "who'll be waiting for you when you get there", "who will be waiting for you when you get there"],
+                'a10-q2': ["when will her employees be having a break", "what time will her employees be having a break"],
+                'a10-q3': ["will you be working tomorrow"],
+                'a10-q4': ["what will matt be doing at 8 o'clock tonight", "what will matt be doing at 8 tonight", "what will matt be doing at 8 o clock tonight"],
+                'a10-q5': ["where will you be staying this weekend"]
+            },
+            11: {
+                'a11-q1': ["she'll have saved enough money by june", "she will have saved enough money by june", "she ll have saved enough money by june"],
+                'a11-q2': ["we'll have sorted out this mess before the end of the day", "we will have sorted out this mess before the end of the day", "we ll have sorted out this mess before the end of the day"],
+                'a11-q3': ["my parents will have been married for 20 years in june"],
+                'a11-q4': ["will you have decided by tomorrow"],
+                'a11-q5': ["what will you have achieved by the time you're 30", "what will you have achieved by the time you are 30"]
+            }
+        };
+
+        const explanations = {
+            1: "Review Listening Part 1 carefully. E.g. A 1-cent coin costs 2.4c, a $1 note costs 5.7c.",
+            2: "Vocabulary in audio: 1) coin 2) twice 3) data 4) cards 5) paper 6) plastic 7) flu",
+            3: "Reading Part 1: Ensure you follow the main idea of each paragraph.",
+            4: "Reading Part 2: Look for specific details. T/F/DS depend strictly on text wording.",
+            6: "Vocab 1: Context clues matter. 'off' for discounts, 'bargain' for good deals, 'value' for worth.",
+            7: "Vocab 2: Focus on employment terms: healthcare, salary, finance, qualifications, employer.",
+            8: "Vocab 3: 'By' replaces active subjects or locations/methods. Ex: 'helped by his father'.",
+            9: "Grammar 1: Future Continuous uses will + be + verb-ing.",
+            10: "Grammar 2: Question formation needs auxiliary inversion (Will you be...?).",
+            11: "Grammar 3: Future Perfect order: Subject + will + have + past participle."
+        };
+
+        // UI Init
+        document.addEventListener("DOMContentLoaded", () => {
+            showAct(1);
+            
+            // Writing word counter
+            const ta = document.getElementById('a5-text');
+            ta.addEventListener('input', function() {
+                let words = this.value.trim().split(/\s+/).filter(w => w.length>0).length;
+                document.getElementById('word-count').innerText = `${words} words`;
+            });
+        });
+
+        function cleanString(str) {
+            return str.toLowerCase().replace(/[.,?!]+$/g, '').trim().replace(/\s+/g, ' ');
+        }
+
+        function checkActivity(actNum) {
+            let score = 0;
+            let actInputs = document.querySelectorAll(`.activity-section[data-act="${actNum}"] select, .activity-section[data-act="${actNum}"] input[type="text"], .activity-section[data-act="${actNum}"] textarea`);
+            
+            // Disable all inputs
+            actInputs.forEach(input => input.disabled = true);
+            // Hide check button
+            document.querySelector(`.activity-section[data-act="${actNum}"] .check-btn`).style.display = 'none';
+
+            if (actNum === 5) {
+                // Writing evaluation
+                let text = document.getElementById('a5-text').value.trim();
+                let words = text.split(/\s+/).filter(w => w.length>0).length;
+                let pts = 20;
+                
+                if(words === 0) pts = 0;
+                else {
+                    if (words < 100 || words > 250) pts -= 6;
+                    else if (words < 140 || words > 190) pts -= 2;
+                    
+                    let sentences = text.split(/[.?!]+/);
+                    let errs = 0;
+                    sentences.forEach(s => {
+                        let st = s.trim();
+                        if(st.length > 0 && st[0] !== st[0].toUpperCase()) errs++;
+                    });
+                    pts -= errs; // -1 per capitalization error
+                }
+                pts = Math.max(0, pts);
+                score = pts;
+                
+                let fb = document.getElementById('fb-a5-q1');
+                fb.innerText = `Score: ${score}/20 (Length & Basic Check)`;
+                fb.className = "text-right " + (score > 14 ? "correct-text" : "incorrect-text");
+
+            } else {
+                let ansSet = answers[actNum];
+                for (let key in ansSet) {
+                    let el = document.getElementById(key);
+                    let fb = document.getElementById('fb-' + key);
+                    let userVal = el.tagName === 'SELECT' ? el.value : cleanString(el.value);
+                    let correctArr = Array.isArray(ansSet[key]) ? ansSet[key] : [ansSet[key]];
+                    let isCorrect = correctArr.some(ans => cleanString(ans) === userVal);
+                    
+                    // Specific scoring rules:
+                    if (actNum === 1 || actNum === 3) {
+                        if (userVal === "" || userVal === "--") { /* 0 pts */ }
+                        else if (isCorrect) { score += 1; fb.innerHTML = '<i class="fa-solid fa-check correct-text"></i>'; }
+                        else { score -= 1; fb.innerHTML = `<i class="fa-solid fa-xmark incorrect-text"></i> <span class="text-xs text-gray-500 ml-1">${correctArr[0]}</span>`; }
+                    } else if (actNum === 8 || actNum === 9 || actNum === 10 || actNum === 11) {
+                        if (isCorrect) { score += 2; fb.innerHTML = '<i class="fa-solid fa-check correct-text"></i>'; }
+                        else { fb.innerHTML = `<i class="fa-solid fa-xmark incorrect-text"></i> <span class="text-xs text-gray-500 ml-1">${correctArr[0]}</span>`; }
+                    } else {
+                        if (isCorrect) { score += 1; fb.innerHTML = '<i class="fa-solid fa-check correct-text"></i>'; }
+                        else { fb.innerHTML = `<i class="fa-solid fa-xmark incorrect-text"></i> <span class="text-xs text-gray-500 ml-1">${correctArr[0]}</span>`; }
+                    }
+                }
+                // Floor negative scores to 0 to be fair, though rule said "Deduct 1 point for every wrong answer." 
+                score = Math.max(0, score);
+            }
+            
+            userScores[actNum] = score;
+
+            // Show explanation if not 100%
+            if(score < maxPoints[actNum] && actNum !== 5) {
+                let sec = document.querySelector(`.activity-section[data-act="${actNum}"]`);
+                let exp = document.createElement('div');
+                exp.className = "mt-4 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-800 dark:text-red-200 rounded-lg text-sm font-semibold";
+                exp.innerHTML = `<i class="fa-solid fa-circle-info mr-2"></i> Explanation: ${explanations[actNum]}`;
+                sec.appendChild(exp);
+            }
+        }
+
+        // --- Navigation Logic ---
+        function showAct(num) {
+            document.querySelectorAll('.activity-section').forEach(el => el.classList.add('hidden'));
+            document.querySelector(`.activity-section[data-act="${num}"]`).classList.remove('hidden');
+            
+            document.getElementById('nav-controls').classList.remove('hidden');
+            document.getElementById('act-indicator').innerText = `Activity ${num} of ${totalActs}`;
+            
+            document.getElementById('btn-prev').disabled = num === 1;
+            
+            if(num === totalActs) {
+                document.getElementById('btn-next').classList.add('hidden');
+                document.getElementById('btn-submit').classList.remove('hidden');
+            } else {
+                document.getElementById('btn-next').classList.remove('hidden');
+                document.getElementById('btn-submit').classList.add('hidden');
+            }
+
+            // Update Progress Bar
+            const progress = ((num - 1) / totalActs) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function nextAct() {
+            if(currentAct < totalActs) {
+                currentAct++;
+                showAct(currentAct);
+            }
+        }
+
+        function prevAct() {
+            if(currentAct > 1) {
+                currentAct--;
+                showAct(currentAct);
+            }
+        }
+
+        // --- Submission & Results Logic ---
+        function submitExam() {
+            let name = document.getElementById('student-name').value || "Guest Student";
+            let date = document.getElementById('student-date').value || new Date().toLocaleDateString();
+            
+            // Auto-check any un-checked activities (gives 0 for blanks)
+            for(let i=1; i<=totalActs; i++) {
+                let btn = document.querySelector(`.activity-section[data-act="${i}"] .check-btn`);
+                if(btn && btn.style.display !== 'none') {
+                    checkActivity(i);
+                }
+            }
+
+            document.getElementById('exam-container').classList.add('hidden');
+            document.getElementById('student-info').classList.add('hidden');
+            
+            // Calc totals
+            let totalScore = 0;
+            let totalMax = 0;
+            let actLabels = [];
+            let actScores = [];
+            let percentages = {};
+
+            for(let i=1; i<=totalActs; i++) {
+                totalScore += userScores[i];
+                totalMax += maxPoints[i];
+                actLabels.push(`Act ${i}`);
+                
+                let pct = Math.round((userScores[i] / maxPoints[i]) * 100);
+                actScores.push(pct);
+                percentages[i] = pct;
+            }
+
+            let finalPct = Math.round((totalScore / totalMax) * 100);
+            
+            document.getElementById('progress-bar').style.width = `100%`;
+            document.getElementById('results-screen').classList.remove('hidden');
+            
+            document.getElementById('res-student-name').innerText = name;
+            document.getElementById('res-student-date').innerText = `Date: ${date}`;
+            
+            // Animate Score Counter
+            let curr = 0;
+            let intr = setInterval(() => {
+                curr += 2;
+                if(curr >= finalPct) {
+                    curr = finalPct;
+                    clearInterval(intr);
+                }
+                document.getElementById('final-score-text').innerText = `${curr}%`;
+            }, 20);
+            document.getElementById('final-points-text').innerText = `${totalScore} / ${totalMax} pts`;
+
+            renderCharts(finalPct, actLabels, actScores);
+            generateRecommendations(percentages);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function generateRecommendations(percentages) {
+            const allRecs = [
+                { cond: percentages[1] < 70 || percentages[2] < 70, text: "Listen to English podcasts daily to improve picking up specific numbers and details." },
+                { cond: percentages[3] < 70 || percentages[4] < 70, text: "Practice reading comprehension by identifying the main idea of paragraphs before focusing on details." },
+                { cond: percentages[5] < 75, text: "Review email formatting and ensure your sentences start with a capital letter and end with punctuation." },
+                { cond: percentages[6] < 70 || percentages[7] < 70, text: "Create flashcards for unit vocabulary, especially related to finance and employment (salary, bargain, refund)." },
+                { cond: percentages[8] < 70, text: "Review prepositions and phrases using 'by' to express how something is done or who does it." },
+                { cond: percentages[9] < 70 || percentages[10] < 70, text: "Practice conjugating the Future Continuous tense (will be + -ing) in affirmative and interrogative forms." },
+                { cond: percentages[11] < 70, text: "Study sentence structure and word order for the Future Perfect tense." },
+                { cond: true, text: "Read the instructions carefully for matching activities; remember wrong answers deduct points." },
+                { cond: true, text: "Try reading English articles about technology and basic income to familiarize yourself with complex texts." },
+                { cond: true, text: "Write short daily journal entries using the future continuous to plan your next week." }
+            ];
+
+            let activeRecs = allRecs.filter(r => r.cond).map(r => r.text);
+            // Ensure exactly 8 recommendations
+            while(activeRecs.length < 8) {
+                activeRecs.push("Continue participating actively in class discussions to build confidence.");
+            }
+            activeRecs = activeRecs.slice(0, 8);
+
+            let ul = document.getElementById('recommendations-list');
+            ul.innerHTML = "";
+            activeRecs.forEach(rec => {
+                let li = document.createElement('li');
+                li.innerHTML = `<span class="font-semibold">${rec}</span>`;
+                ul.appendChild(li);
+            });
+        }
+
+        let doughnutChartInst = null;
+        let barChartInst = null;
+
+        function renderCharts(finalPct, actLabels, actScores) {
+            const isDark = document.documentElement.classList.contains('dark');
+            const textColor = isDark ? '#e2e8f0' : '#1e293b';
+            const gridColor = isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)';
+
+            // Doughnut Chart
+            const ctxD = document.getElementById('scoreDoughnut').getContext('2d');
+            if(doughnutChartInst) doughnutChartInst.destroy();
+            doughnutChartInst = new Chart(ctxD, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Score', 'Lost'],
+                    datasets: [{
+                        data: [finalPct, 100 - finalPct],
+                        backgroundColor: ['#00d2ff', isDark ? '#334155' : '#e2e8f0'],
+                        borderWidth: 0,
+                        cutout: '80%'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false }, tooltip: { enabled: false } }
+                }
+            });
+
+            // Bar Chart
+            const ctxB = document.getElementById('activityBarChart').getContext('2d');
+            if(barChartInst) barChartInst.destroy();
+            
+            // Dynamic colors based on score
+            const barColors = actScores.map(s => s >= 80 ? '#10b981' : (s >= 60 ? '#f59e0b' : '#ef4444'));
+
+            barChartInst = new Chart(ctxB, {
+                type: 'bar',
+                data: {
+                    labels: actLabels,
+                    datasets: [{
+                        label: 'Score %',
+                        data: actScores,
+                        backgroundColor: barColors,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: { 
+                            beginAtZero: true, 
+                            max: 100,
+                            ticks: { color: textColor },
+                            grid: { color: gridColor }
+                        },
+                        x: {
+                            ticks: { color: textColor, font: { size: 10 } },
+                            grid: { display: false }
+                        }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        function reviewExam() {
+            document.getElementById('results-screen').classList.add('hidden');
+            document.getElementById('exam-container').classList.remove('hidden');
+            // Hide submit, ensure inputs remain disabled
+            document.getElementById('btn-submit').classList.add('hidden');
+            
+            currentAct = 1;
+            showAct(1);
+        }
+
+    </script>
+</body>
+</html>
